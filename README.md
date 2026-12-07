@@ -1,3 +1,5 @@
+![WebScrap project cover](assets/project-cover.svg)
+
 # WebScrap
 
 An experimental Python learning project exploring browser automation and Instagram comment collection with Selenium. It is preserved as a portfolio snapshot of an earlier learning exercise.
