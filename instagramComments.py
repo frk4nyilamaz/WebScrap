@@ -1,10 +1,10 @@
-from selenium import webdriver
-from selenium.webdriver.common.by import By
-import time 
-from selenium.common.exceptions import NoSuchElementException
+import time
 
-cService = webdriver.ChromeService(executable_path="C:\\Users\\furka\\OneDrive\\Masaüstü\\Scrap tüm dosyalar\\chromedriver.exe")
-browser = webdriver.Chrome(service = cService)
+from selenium import webdriver
+from selenium.common.exceptions import NoSuchElementException
+from selenium.webdriver.common.by import By
+
+browser = webdriver.Chrome()
 
 browser.get("https://www.instagram.com/accounts/login/")
 time.sleep(3)
@@ -27,9 +27,9 @@ username = browser.find_element(By.XPATH, "/html/body/div[2]/div/div/div[2]/div/
 password = browser.find_element(By.XPATH , "/html/body/div[2]/div/div/div[2]/div/div/div[1]/section/main/div/div/div[1]/div[2]/form/div/div[2]/div/label/input  ")
 
 username.click()
-username.send_keys("XXX")
+username.send_keys("YOUR_INSTAGRAM_USERNAME")
 password.click()
-password.send_keys("XXX")
+password.send_keys("YOUR_INSTAGRAM_PASSWORD")
 time.sleep(2)
 
 logBut = browser.find_element(By.XPATH, "/html/body/div[2]/div/div/div[2]/div/div/div[1]/section/main/div/div/div[1]/div[2]/form/div/div[3]")
@@ -57,8 +57,8 @@ comment_section.click()
 time.sleep(3)
 
 
-# video = browser.get("https://www.instagram.com/reels/C30LcnFuQnk/")
-# video = browser.get("https://www.instagram.com/reels/C3PoYMBIyuJ/")
+# video = browser.get("https://www.instagram.com/reels/YOUR_REEL_ID/")
+# video = browser.get("https://www.instagram.com/reels/YOUR_REEL_ID/")
 # time.sleep(1)
 # comment_section = browser.find_element(By.XPATH, "/html/body/div[2]/div/div/div[2]/div/div/div[1]/div[1]/div[2]/section/main/div[2]/div[1]/div/div[2]/div[2]/div")
 # comment_section.click()
@@ -79,7 +79,7 @@ while check_exists_by_xpath(f"/html/body/div[2]/div/div/div[2]/div/div/div[2]/di
             seeOtherReplies.click()
             time.sleep(1)
         j = 1
-        while check_exists_by_xpath(f"/html/body/div[2]/div/div/div[2]/div/div/div[2]/div/div/div[1]/div[1]/div/div/div/div[1]/div/div[2]/div[2]/div[{i}]/div[2]/ul/div[{j}]/div/div[2]/div[1]/div[1]/div/div[2]/span"):      
+        while check_exists_by_xpath(f"/html/body/div[2]/div/div/div[2]/div/div/div[2]/div/div/div[1]/div[1]/div/div/div/div[1]/div/div[2]/div[2]/div[{i}]/div[2]/ul/div[{j}]/div/div[2]/div[1]/div[1]/div/div[2]/span"):
             yanitlar = browser.find_elements(By.XPATH, f"/html/body/div[2]/div/div/div[2]/div/div/div[2]/div/div/div[1]/div[1]/div/div/div/div[1]/div/div[2]/div[2]/div[{i}]/div[2]/ul/div[{j}]/div/div[2]/div[1]/div[1]/div/div[2]/span")
             yanitUser = browser.find_element(By.XPATH,f"/html/body/div[2]/div/div/div[2]/div/div/div[2]/div/div/div[1]/div[1]/div/div/div/div[1]/div/div[2]/div[2]/div[{i}]/div[2]/ul/div[{j}]/div/div[2]/div[1]/div[1]/div/div[1]/span[1]/span/div/a/div/div/span")
             for yanit in yanitlar:
@@ -90,7 +90,7 @@ while check_exists_by_xpath(f"/html/body/div[2]/div/div/div[2]/div/div/div[2]/di
         usernames = browser.find_elements(By.XPATH, f"/html/body/div[2]/div/div/div[2]/div/div/div[2]/div/div/div[1]/div[1]/div/div/div/div[1]/div/div[2]/div[2]/div[{i}]/div[1]/div/div[2]/div[1]/div[1]/div/div[1]/span[1]/span/div/a/div/div/span")
         for username in usernames:
             usernameList.append(username.text)
-            
+
         comments = browser.find_elements(By.XPATH, f"/html/body/div[2]/div/div/div[2]/div/div/div[2]/div/div/div[1]/div[1]/div/div/div/div[1]/div/div[2]/div[2]/div[{i}]/div[1]/div/div[2]/div[1]/div[1]/div/div[2]/span")
         for comment in comments:
             commentsList.append(comment.text)
@@ -98,7 +98,7 @@ while check_exists_by_xpath(f"/html/body/div[2]/div/div/div[2]/div/div/div[2]/di
         likes    = browser.find_elements(By.XPATH, f"/html/body/div[2]/div/div/div[2]/div/div/div[2]/div/div/div[1]/div[1]/div/div/div/div[1]/div/div[2]/div[2]/div[{i}]/div[1]/div/div[2]/div[1]/div[2]/div[1]/span/span")
         for like in likes:
             likesList.append(like.text)
-        
+
     elif check_exists_by_xpath(f"/html/body/div[2]/div/div/div[2]/div/div/div[2]/div/div/div[1]/div[1]/div/div/div/div[1]/div/div[2]/div[2]/div[{i}]/div[1]/div/div[2]/div[1]/div[1]/div/img"):
         usernameList.append("gif")
         commentsList.append("gif")
@@ -113,7 +113,7 @@ with open("generalComments2.txt", "a", encoding="UTF-8") as file:
         for yorum, takipci, begeni in zip(usernameList,  commentsList, likesList):
             file.write(f"{takipci}: {yorum}: {begeni}\n")
         file.write("\n")
-            
+
 with open("Yanıtlar2.txt" ,"a" , encoding="UTF-8") as file:
     for yanitKull2, yanit2 in zip(yanitKullanici,yanitList):
         file.write(f"{yanitKull2}: {yanit2}\n")

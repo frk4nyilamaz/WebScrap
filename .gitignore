@@ -1,0 +1,27 @@
+# Python caches and virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# Local secrets and configuration
+.env
+.env.*
+
+# Generated comment exports
+NEW.txt
+generalComments2.txt
+Yanıtlar2.txt
+
+# Local driver binaries and logs
+chromedriver
+chromedriver.exe
+chromedriver.log
+selenium-manager.log
+
+# Editor and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

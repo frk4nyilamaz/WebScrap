@@ -1,11 +1,10 @@
-from selenium import webdriver
-from selenium.webdriver.common.by import By
-from selenium.webdriver.common.keys import Keys
-import time 
-from selenium.common.exceptions import NoSuchElementException
+import time
 
-cService = webdriver.ChromeService(executable_path="C://Users//furka//OneDrive//Masaüstü//Scrap tüm dosyalar//chromedriver.exe")
-browser = webdriver.Chrome(service = cService)
+from selenium import webdriver
+from selenium.common.exceptions import NoSuchElementException
+from selenium.webdriver.common.by import By
+
+browser = webdriver.Chrome()
 
 browser.get("https://www.instagram.com/accounts/login/")
 time.sleep(3)
@@ -21,10 +20,10 @@ username = browser.find_element(By.XPATH, "/html/body/div[2]/div/div/div[2]/div/
 password = browser.find_element(By.XPATH , "/html/body/div[2]/div/div/div[2]/div/div/div[1]/section/main/div/div/div[1]/div[2]/form/div/div[2]/div/label/input  ")
 
 username.click()
-username.send_keys("XXX")
+username.send_keys("YOUR_INSTAGRAM_USERNAME")
 time.sleep(2)
 password.click()
-password.send_keys("XXX")
+password.send_keys("YOUR_INSTAGRAM_PASSWORD")
 time.sleep(2)
 
 logBut = browser.find_element(By.XPATH, "/html/body/div[2]/div/div/div[2]/div/div/div[1]/section/main/div/div/div[1]/div[2]/form/div/div[3]")
@@ -39,7 +38,7 @@ not_now2 = browser.find_element(By.XPATH, "/html/body/div[3]/div[1]/div/div[2]/d
 not_now2.click()
 time.sleep(1.5)
 
-page = browser.get("https://www.instagram.com/umutakucom/reels/")
+page = browser.get("https://www.instagram.com/YOUR_TARGET_USERNAME/reels/")
 commentList=[]
 time.sleep(3)
 
@@ -55,8 +54,8 @@ elif check_exists_by_xpath("/html/body/div[7]/div[1]/div/div[3]/div/div/div/div/
 elif check_exists_by_xpath("/html/body/div[8]/div[1]/div/div[3]/div/div/div/div/div[1]/div/div/div/button/div/span"):
       a = 8
 
-i=1                            
-while check_exists_by_xpath(f"/html/body/div[{a}]/div[1]/div/div[3]/div/div/div/div/div[1]/div/div/div/button/div/span") : #Diğer videoya geç tuşu yok olana kadar  
+i=1
+while check_exists_by_xpath(f"/html/body/div[{a}]/div[1]/div/div[3]/div/div/div/div/div[1]/div/div/div/button/div/span") : #Diğer videoya geç tuşu yok olana kadar
         #Yorumlar:
         while check_exists_by_xpath(f"/html/body/div[6]/div[1]/div/div[3]/div/div/div/div/div[2]/div/article/div/div[2]/div/div/div[2]/div[1]/ul/div[3]/div/div/div[{i}]/ul/div/li/div/div/div[2]/div[1]/span"):
                 comments = browser.find_elements(By.XPATH,f"/html/body/div[6]/div[1]/div/div[3]/div/div/div/div/div[2]/div/article/div/div[2]/div/div/div[2]/div[1]/ul/div[3]/div/div/div[{i}]/ul/div/li/div/div/div[2]/div[1]/span")
